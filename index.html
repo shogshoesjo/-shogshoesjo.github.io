@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHOG SHOES</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#FFF9FB;color:#2A2426;line-height:1.5}
+header{background:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9;box-shadow:0 2px 12px rgba(217,123,156,.15)}
+.br{display:flex;align-items:center;gap:10px}
+.lg{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #1D4E3E}
+.t1{font-size:18px;font-weight:700;color:#1D4E3E;line-height:1.1}
+.t2{font-size:11px;color:#D97B9C;display:block}
+.cb{background:#1D4E3E;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:700}
+.hr{background:linear-gradient(135deg,#FCE8F0,#fff,#E6F2EE);padding:26px 16px;text-align:center;border-bottom:1px solid #F3DCE5}
+.hr h1{font-size:20px;color:#1D4E3E;margin-bottom:6px}
+.bd{display:inline-block;background:#fff;padding:4px 10px;border-radius:15px;font-size:11px;font-weight:700;border:1px solid #F5DCE5;margin:3px}
+.wp{max-width:900px;margin:20px auto;padding:0 15px}
+.tb{display:flex;justify-content:center;gap:8px;margin-bottom:20px}
+.bt{background:#fff;border:1px solid #EBCAD6;padding:6px 20px;border-radius:20px;font-weight:700;color:#1D4E3E}
+.bt.on{background:#D97B9C;color:#fff;border-color:#D97B9C}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.cd{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(217,123,156,.12);border:1px solid #F9E6ED}
+.sl{position:relative;height:280px}
+.sl img{width:100%;height:100%;object-fit:cover}
+.nb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:none;width:32px;height:32px;border-radius:50%;font-weight:700;font-size:18px;color:#1D4E3E}
+.pv{right:10px}.nx{left:10px}
+.cn{position:absolute;bottom:10px;left:10px;background:rgba(29,78,62,.85);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
+.tg{position:absolute;top:10px;right:10px;background:#D97B9C;color:#fff;font-size:11px;padding:3px 10px;border-radius:10px;font-weight:700}
+.in{padding:15px}
+.pr{color:#D97B9C;font-weight:700;font-size:17px;margin:5px 0 10px}
+.fd{background:#E6F2EE;color:#1D4E3E;font-size:11px;padding:2px 8px;border-radius:6px;margin-right:6px}
+.sz{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.sb{border:1px solid #EBCAD6;background:#fff;padding:5px 11px;border-radius:8px;font-size:13px}
+.sb.on{background:#1D4E3E;color:#fff;border-color:#1D4E3E}
+.ab{width:100%;padding:11px;background:#1D4E3E;color:#fff;border:none;border-radius:10px;font-weight:700}
+footer{background:#1D4E3E;color:#fff;padding:28px 15px;text-align:center;margin-top:40px}
+.ig{display:inline-block;background:#D97B9C;color:#fff;text-decoration:none;padding:10px 26px;border-radius:25px;font-weight:700;margin-top:10px}
+.md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;align-items:flex-end;justify-content:center}
+.bx{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;max-height:88vh;overflow-y:auto}
+select,input{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #EBCAD6;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:13px;font-weight:700;color:#1D4E3E">الأردن</div>
+<div class="br"><img src="IMG_0284.jpeg" class="lg"><div class="t1">SHOG SHOES<span class="t2">براندات أوروبية مختارة</span></div></div>
+<button class="cb" onclick="op()">السلة (<span id="cc">0</span>)</button>
+</header>
+<div class="hr">
+<h1>أرقى الأحذية الأوروبية في المملكة</h1>
+<span class="bd">معاينة متوفرة</span><span class="bd">توصيل لكل المحافظات</span><span class="bd">دفع عند الاستلام</span>
+</div>
+<div class="wp">
+<div class="tb">
+<button class="bt on" onclick="fc('all',this)">الكل</button>
+<button class="bt" onclick="fc('women',this)">ستاتي</button>
+<button class="bt" onclick="fc('men',this)">رجالي</button>
+</div>
+<div class="gd" id="gd"></div>
+</div>
+<footer>
+<img src="IMG_0284.jpeg" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #F8D7E3;margin-bottom:8px">
+<div style="font-size:19px;font-weight:700">SHOG SHOES</div>
+<a id="il" href="#" target="_blank" class="ig">تواصل معنا @shog_shoes_</a>
+</footer>
+<div class="md" id="md">
+<div class="bx">
+<div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>بيانات الطلب والتوصيل</h3><button onclick="document.getElementById('md').style.display='none'" style="border:none;background:none;font-size:18px">✕</button></div>
+<div id="ci"></div>
+<select id="ct" onchange="ut()">
+<option value="2">إربد (2 دينار)</option>
+<option value="2">عمان (2 دينار)</option>
+<option value="3">باقي المحافظات (3 دينار)</option>
+</select>
+<input id="un" placeholder="الاسم الكامل *">
+<input id="ua" placeholder="العنوان بالتفصيل (المنطقة / الشارع) *">
+<input id="up" type="tel" placeholder="رقم الهاتف للتواصل *">
+<div style="font-weight:700;font-size:16px;margin:10px 0">الإجمالي: <span id="tt">0 JOD</span></div>
+<button class="ab" style="background:#D97B9C" onclick="sn()">تأكيد وإرسال الطلب عبر إنستغرام</button>
+</div>
+</div>
+<script src="products.js"></script>
+<script>
+var U="https://"+String.fromCharCode(105)+"g.me/m/shog_shoes_";
+document.getElementById("il").href=U;
+var sl={},cr=[],ix={},ca="all";
+function dw(){
+var a=ca=="all"?P:P.filter(function(x){return x.cat==ca}),g=document.getElementById("gd"),h="";
+for(var i=0;i<a.length;i++){
+var p=a[i];if(ix[p.id]==null)ix[p.id]=0;
+var s="";for(var j=0;j<p.sz.length;j++)s+="<button class='sb' onclick='pk("+p.id+",\""+p.sz[j]+"\",this)'>"+p.sz[j]+"</button>";
+h+="<div class='cd'><div class='sl'><span class='tg'>"+p.cl+"</span><img id='m"+p.id+"' src='"+p.imgs[0]+"'><button class='nb pv' onclick='mv("+p.id+",-1)'>‹</button><button class='nb nx' onclick='mv("+p.id+",1)'>›</button><span class='cn' id='n"+p.id+"'>1/"+p.imgs.length+"</span></div><div class='in'><strong>"+p.name+"</strong><div class='pr'>"+p.pr+" JOD"+(p.fd?"<span class='fd'>شامل التوصيل</span>":"")+"</div><div style='font-size:12px'>المقاس:</div><div class='sz'>"+s+"</div><button class='ab' onclick='ad("+p.id+")'>أضف للسلة +</button></div></div>";
+}
+g.innerHTML=h;
+}
+function mv(id,d){var p=P.find(function(x){return x.id==id});ix[id]=(ix[id]+d+p.imgs.length)%p.imgs.length;document.getElementById("m"+id).src=p.imgs[ix[id]];document.getElementById("n"+id).innerText=(ix[id]+1)+"/"+p.imgs.length}
+function fc(c,b){ca=c;document.querySelectorAll(".bt").forEach(function(t){t.classList.remove("on")});b.classList.add("on");dw()}
+function pk(id,s,b){sl[id]=s;b.parentElement.querySelectorAll(".sb").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}
+function ad(id){if(!sl[id])return alert("اختر المقاس أولاً");var p=P.find(function(x){return x.id==id});cr.push({n:p.name,cl:p.cl,pr:p.pr,fd:p.fd,s:sl[id]});document.getElementById("cc").innerText=cr.length;alert("تمت الإضافة للسلة")}
+function op(){var d=document.getElementById("ci"),h="";for(var i=0;i<cr.length;i++)h+="<div style='padding:6px 0;border-bottom:1px solid #eee'>"+cr[i].n+" ("+cr[i].cl+" - مقاس "+cr[i].s+") - "+cr[i].pr+" JOD <button onclick='rm("+i+")' style='color:red;border:none;background:none;float:left'>حذف</button></div>";d.innerHTML=h||"السلة فارغة";ut();document.getElementById("md").style.display="flex"}
+function rm(i){cr.splice(i,1);document.getElementById("cc").innerText=cr.length;op()}
+function ut(){var sm=0,af=1;for(var i=0;i<cr.length;i++){sm+=cr[i].pr;if(!cr[i].fd)af=0}var dv=cr.length?(af?0:+document.getElementById("ct").value):0;document.getElementById("tt").innerText=(sm+dv)+" JOD"}
+function sn(){
+if(!cr.length)return alert("السلة فارغة");
+var n=document.getElementById("un").value.trim(),a=document.getElementById("ua").value.trim(),p=document.getElementById("up").value.trim();
+if(!n||!a||!p)return alert("يرجى تعبئة الاسم والعنوان ورقم الهاتف لإتمام الطلب");
+var c=document.getElementById("ct"),cn=c.options[c.selectedIndex].text,af=cr.every(function(x){return x.fd});
+var t="طلب جديد من الموقع:\n";for(var i=0;i<cr.length;i++)t+=(i+1)+". "+cr[i].n+" ("+cr[i].cl+") مقاس "+cr[i].s+" - "+cr[i].pr+" دينار\n";
+t+="\nالمحافظة: "+cn+(af?" (شامل التوصيل)":"")+"\nالإجمالي: "+document.getElementById("tt").innerText+"\n\nالاسم: "+n+"\nالعنوان: "+a+"\nالهاتف: "+p;
+navigator.clipboard.writeText(t).then(function(){alert("تم نسخ طلبك ومعلوماتك! الصقه الآن في محادثة الإنستغرام");window.open(U,"_blank")});
+}
+dw();
+</script>
+</body>
+</html>
