@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHOG SHOES | شوق شوز</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#FFF9FB;color:#2A2426;line-height:1.5}
+header{background:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9;box-shadow:0 2px 12px rgba(217,123,156,.15)}
+.br{display:flex;align-items:center;gap:10px}
+.lg-img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #1D4E3E}
+.logo{font-size:18px;font-weight:700;color:#1D4E3E;line-height:1.1}
+.sub{font-size:11px;color:#D97B9C;display:block}
+.cbtn{background:#1D4E3E;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:700}
+.hero{background:linear-gradient(135deg,#FCE8F0,#fff,#E6F2EE);padding:28px 16px;text-align:center;border-bottom:1px solid #F3DCE5}
+.hero h1{font-size:21px;color:#1D4E3E;margin-bottom:6px}
+.hero p{color:#7A7074;font-size:13px;margin-bottom:12px}
+.bdg{display:inline-block;background:#fff;padding:4px 10px;border-radius:15px;font-size:11px;font-weight:700;border:1px solid #F5DCE5;margin:3px}
+.wrap{max-width:900px;margin:20px auto;padding:0 15px}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:20px}
+.tab{background:#fff;border:1px solid #EBCAD6;padding:6px 20px;border-radius:20px;font-weight:700;color:#1D4E3E}
+.tab.act{background:#D97B9C;color:#fff;border-color:#D97B9C}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(217,123,156,.12);border:1px solid #F9E6ED}
+.sld{position:relative;height:280px}
+.sld img{width:100%;height:100%;object-fit:cover}
+.nb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:none;width:32px;height:32px;border-radius:50%;font-weight:700;font-size:18px;color:#1D4E3E}
+.prv{right:10px}.nxt{left:10px}
+.cnt{position:absolute;bottom:10px;left:10px;background:rgba(29,78,62,.85);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
+.ctag{position:absolute;top:10px;right:10px;background:#D97B9C;color:#fff;font-size:11px;padding:3px 10px;border-radius:10px;font-weight:700}
+.inf{padding:15px}
+.prc{color:#D97B9C;font-weight:700;font-size:17px;margin:5px 0 10px}
+.fdel{background:#E6F2EE;color:#1D4E3E;font-size:11px;padding:2px 8px;border-radius:6px;margin-right:6px}
+.szs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.sb{border:1px solid #EBCAD6;background:#fff;padding:5px 11px;border-radius:8px;font-size:13px}
+.sb.sel{background:#1D4E3E;color:#fff;border-color:#1D4E3E}
+.abtn{width:100%;padding:11px;background:#1D4E3E;color:#fff;border:none;border-radius:10px;font-weight:700}
+.rev{background:#fff;padding:16px;border-radius:14px;border:1px solid #F9E6ED;margin-bottom:12px}
+footer{background:#1D4E3E;color:#fff;padding:30px 15px;text-align:center;margin-top:40px}
+.igb{display:inline-block;background:#D97B9C;color:#fff;text-decoration:none;padding:10px 26px;border-radius:25px;font-weight:700;margin-top:12px}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;align-items:flex-end;justify-content:center}
+.mbox{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px}
+select{width:100%;padding:10px;margin:10px 0;border-radius:8px;border:1px solid #EBCAD6}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:13px;font-weight:700;color:#1D4E3E">الأردن 🇯🇴</div>
+<div class="br">
+<img src="IMG_0284.jpeg" class="lg-img" alt="SHOG SHOES">
+<div class="logo">SHOG SHOES<span class="sub">شوق شوز • براندات أوروبية</span></div>
+</div>
+<button class="cbtn" onclick="openC()">السلة (<span id="cc">0</span>)</button>
+</header>
+<div class="hero">
+<h1>أفخم الأحذية الأوروبية المختارة بعناية</h1>
+<p>تشكيلة مميزة من أرقى البراندات العالمية بأفضل الأسعار في المملكة</p>
+<span class="bdg">✨ خدمة المعاينة متوفرة</span>
+<span class="bdg">🚚 توصيل لكافة المحافظات</span>
+<span class="bdg">💵 الدفع عند الاستلام</span>
+</div>
+<div class="wrap">
+<div class="tabs">
+<button class="tab act" onclick="fCat('all',this)">الكل</button>
+<button class="tab" onclick="fCat('women',this)">ستاتي</button>
+<button class="tab" onclick="fCat('men',this)">رجالي</button>
+</div>
+<div class="grid" id="grid"></div>
+<h3 style="text-align:center;margin:35px 0 15px;color:#1D4E3E">آراء زبائننا (Feedback)</h3>
+<div class="rev"><strong>Sara ★★★★★</strong><p style="font-size:14px;margin-top:5px">الكواليتي خيالية والشوز مريح جداً باللبس، شكراً على سرعة التوصيل وخدمة المعاينة ❤️👏</p></div>
+<div class="rev"><strong>Lina ★★★★★</strong><p style="font-size:14px;margin-top:5px">أحلى بيج تعاملت معه، نفس الصورة بالضبط وأفخم على الواقع ✨</p></div>
+</div>
+<footer>
+<img src="IMG_0284.jpeg" style="width:65px;height:65px;border-radius:50%;object-fit:cover;border:2px solid #F8D7E3;margin-bottom:8px">
+<div style="font-size:20px;font-weight:700">SHOG SHOES</div>
+<p style="font-size:13px;color:#DCE8E4;margin-top:6px">الدفع عند الاستلام والتوصيل لكل مناطق المملكة</p>
+<a id="igl" href="#" target="_blank" class="igb">راسلنا على إنستغرام @shog_shoes_</a>
+</footer>
+<div class="mod" id="mod">
+<div class="mbox">
+<div style="display:flex;justify-content:space-between;margin-bottom:12px"><h3>سلة المشتريات</h3><button onclick="document.getElementById('mod').style.display='none'" style="border:none;background:none;font-size:18px">✕</button></div>
+<div id="citms"></div>
+<select id="city" onchange="upT()">
+<option value="2">إربد (التوصيل 2 دينار)</option>
+<option value="2">عمان (التوصيل 2 دينار)</option>
+<option value="3">باقي المحافظات (التوصيل 3 دينار)</option>
+</select>
+<div style="font-weight:700;font-size:17px;margin:10px 0">المجموع الكلي: <span id="tot">0 JOD</span></div>
+<button class="abtn" style="background:#D97B9C" onclick="send()">نسخ الطلب وإرساله عبر إنستغرام 📩</button>
+</div>
+</div>
+<script>
+var IG="shog_shoes_",IGU="https://"+String.fromCharCode(105)+"g.me/m/"+IG;
+document.getElementById("igl").href=IGU;
+var P=[{id:1,cat:"women",cl:"ستاتي",name:"New Balance 530 White Silver",pr:20,fd:1,imgs:["IMG_0242.jpeg","IMG_0245.jpeg","IMG_0246.jpeg","IMG_0249.jpeg","IMG_0251.jpeg","IMG_0252.jpeg"],sz:["36","37","38","39","40"]}];
+var sel={},cart=[],idx={},cat="all";
+function draw(){
+var a=cat=="all"?P:P.filter(function(x){return x.cat==cat}),g=document.getElementById("grid"),h="";
+if(!a.length){g.innerHTML="<p style='text-align:center;color:#7A7074'>قريباً في هذا القسم ✨</p>";return}
+for(var i=0;i<a.length;i++){
+var p=a[i];if(idx[p.id]==null)idx[p.id]=0;
+var s="";for(var j=0;j<p.sz.length;j++)s+="<button class='sb' onclick='pk("+p.id+",\""+p.sz[j]+"\",this)'>"+p.sz[j]+"</button>";
+h+="<div class='card'><div class='sld'><span class='ctag'>"+p.cl+"</span><img id='im"+p.id+"' src='"+p.imgs[0]+"'><button class='nb prv' onclick='sl("+p.id+",-1)'>‹</button><button class='nb nxt' onclick='sl("+p.id+",1)'>›</button><span class='cnt' id='cn"+p.id+"'>1/"+p.imgs.length+"</span></div><div class='inf'><strong>"+p.name+"</strong><div class='prc'>"+p.pr+" JOD"+(p.fd?"<span class='fdel'>شامل التوصيل</span>":"")+"</div><div style='font-size:12px'>اختر المقاس:</div><div class='szs'>"+s+"</div><button class='abtn' onclick='ad("+p.id+")'>أضف إلى السلة +</button></div></div>";
+}
+g.innerHTML=h;
+}
+function sl(id,d){var p=P.find(function(x){return x.id==id});idx[id]=(idx[id]+d+p.imgs.length)%p.imgs.length;document.getElementById("im"+id).src=p.imgs[idx[id]];document.getElementById("cn"+id).innerText=(idx[id]+1)+"/"+p.imgs.length}
+function fCat(c,b){cat=c;document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("act")});b.classList.add("act");draw()}
+function pk(id,s,b){sel[id]=s;b.parentElement.querySelectorAll(".sb").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")}
+function ad(id){if(!sel[id])return alert("اختر المقاس أولاً 👟");var p=P.find(function(x){return x.id==id});cart.push({n:p.name,cl:p.cl,pr:p.pr,fd:p.fd,s:sel[id]});document.getElementById("cc").innerText=cart.length;alert("تمت الإضافة للسلة ✨")}
+function openC(){var d=document.getElementById("citms"),h="";for(var i=0;i<cart.length;i++)h+="<div style='padding:8px 0;border-bottom:1px solid #eee'>"+cart[i].n+" ("+cart[i].s+") - "+cart[i].pr+" JOD <button onclick='rm("+i+")' style='color:red;border:none;background:none;float:left'>حذف</button></div>";d.innerHTML=h||"السلة فارغة";upT();document.getElementById("mod").style.display="flex"}
+function rm(i){cart.splice(i,1);document.getElementById("cc").innerText=cart.length;openC()}
+function upT(){var sum=0,af=1;for(var i=0;i<cart.length;i++){sum+=cart[i].pr;if(!cart[i].fd)af=0}var dv=cart.length?(af?0:+document.getElementById("city").value):0;document.getElementById("tot").innerText=(sum+dv)+" JOD"}
+function send(){if(!cart.length)return alert("السلة فارغة");var c=document.getElementById("city"),cn=c.options[c.selectedIndex].text,t="مرحباً شوق شوز، أرغب بطلب:\n";for(var i=0;i<cart.length;i++)t+=(i+1)+". "+cart[i].n+" مقاس "+cart[i].s+" ("+cart[i].pr+" دينار)\n";t+="\nالمحافظة: "+cn+"\nالمجموع: "+document.getElementById("tot").innerText+"\nالاسم:\nالعنوان:\nالهاتف:";navigator.clipboard.writeText(t).then(function(){alert("تم نسخ الطلب! الصقه في محادثة الإنستغرام 📩");window.open(IGU,"_blank")})}
+draw();
+</script>
+</body>
+</html>
