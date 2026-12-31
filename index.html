@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOG SHOES | شوق شوز</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#FFF9FB;--card:#FFF;--primary:#1D4E3E;--pink:#F8D7E3;--pink-dark:#D97B9C;--green:#E6F2EE;--muted:#7A7074}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:#2A2426;line-height:1.6}
+header{background:var(--card);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 15px rgba(217,123,156,.12)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo-circle{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F8D7E3,#E6F2EE);border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;letter-spacing:1.5px;color:var(--primary);line-height:1.1}
+.sub{font-size:11px;color:var(--pink-dark);display:block;font-weight:600}
+.cart-btn{background:var(--primary);color:#fff;border:none;padding:8px 15px;border-radius:25px;cursor:pointer;font-weight:600}
+.hero{background:linear-gradient(135deg,#FCE8F0 0%,#FFF 50%,#E6F2EE 100%);padding:32px 20px;text-align:center;border-bottom:1px solid #F3DCE5}
+.hero h1{font-size:22px;color:var(--primary);margin-bottom:6px}
+.hero p{color:var(--muted);font-size:14px;max-width:500px;margin:0 auto 15px}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.badge{background:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid #F5DCE5}
+.container{max-width:1100px;margin:25px auto;padding:0 15px}
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:25px}
+.tab{background:#fff;border:1px solid #EBCAD6;padding:7px 22px;border-radius:25px;cursor:pointer;font-weight:600;font-size:14px;color:var(--primary)}
+.tab.active{background:var(--pink-dark);color:#fff;border-color:var(--pink-dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(217,123,156,.1);border:1px solid #F9E6ED;display:flex;flex-direction:column}
+.slider{position:relative;width:100%;height:280px;background:#fff}
+.slider img{width:100%;height:100%;object-fit:cover;display:block}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:1px solid #F3DCE5;color:var(--primary);width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:700;font-size:16px}
+.prev{right:10px}.next{left:10px}
+.img-cnt{position:absolute;bottom:10px;left:10px;background:rgba(29,78,62,.8);color:#fff;font-size:11px;padding:2px 8px;border-radius:12px}
+.cat-tag{position:absolute;top:10px;right:10px;background:var(--pink-dark);color:#fff;font-size:11px;padding:3px 10px;border-radius:12px;font-weight:600}
+.info{padding:15px;flex-grow:1;display:flex;flex-direction:column}
+.p-name{font-size:16px;font-weight:700;margin-bottom:4px;color:var(--primary)}
+.p-price{color:var(--pink-dark);font-weight:700;font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.free-del{background:var(--green);color:var(--primary);font-size:12px;padding:2px 10px;border-radius:8px;font-weight:700}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 15px}
+.s-btn{border:1px solid #EBCAD6;background:#fff;padding:4px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+.s-btn.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
+.add-btn{margin-top:auto;width:100%;padding:11px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-weight:600;cursor:pointer}
+.reviews{margin:50px auto;max-width:800px;padding:0 15px}
+.r-card{background:#fff;padding:20px;border-radius:16px;box-shadow:0 4px 15px rgba(217,123,156,.08);border:1px solid #F9E6ED;margin-bottom:15px}
+.r-head{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
+.tag{background:var(--green);color:var(--primary);font-size:11px;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:8px}
+footer{background:var(--primary);color:#fff;padding:40px 20px;text-align:center;margin-top:50px}
+footer p{color:#DCE8E4;font-size:14px;margin:10px 0 20px}
+.ig-btn{display:inline-block;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;text-decoration:none;padding:12px 30px;border-radius:30px;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;justify-content:center;align-items:flex-end}
+.m-box{background:#fff;width:100%;max-width:500px;border-radius:22px 22px 0 0;padding:25px;max-height:85vh;overflow-y:auto}
+.c-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F5E6EC}
+select{width:100%;padding:10px;margin-top:10px;border-radius:10px;border:1px solid #EBCAD6;font-size:14px}
+.pay-btn{width:100%;padding:14px;background:linear-gradient(45deg,#dc2743,#bc1888);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:13px;font-weight:600;color:var(--primary)">الأردن 🇯🇴</div>
+<div class="brand">
+<div class="logo-circle">👑</div>
+<div class="logo">SHOG SHOES<span class="sub">شوق شوز • براندات أوروبية</span></div>
+</div>
+<button class="cart-btn" onclick="openCart()">السلة (<span id="cnt">0</span>)</button>
+</header>
+<section class="hero">
+<h1>أفخم الأحذية الأوروبية المختارة بعناية</h1>
+<p>تشكيلة مميزة من أرقى البراندات العالمية بأفضل الأسعار في المملكة</p>
+<div class="badges">
+<span class="badge">✨ خدمة المعاينة متوفرة</span>
+<span class="badge">🚚 توصيل لكافة المحافظات</span>
+<span class="badge">💵 الدفع عند الاستلام</span>
+</div>
+</section>
+<div class="container">
+<div class="tabs">
+<button class="tab active" onclick="filterCat('all',this)">الكل</button>
+<button class="tab" onclick="filterCat('women',this)">ستاتي</button>
+<button class="tab" onclick="filterCat('men',this)">رجالي</button>
+</div>
+<div class="grid" id="list"></div>
+</div>
+<section class="reviews">
+<h2 style="text-align:center;font-size:20px;margin-bottom:20px;color:var(--primary)">آراء زبائننا (Feedback)</h2>
+<div class="r-card"><div class="r-head"><strong>Sara</strong><span style="color:#F5B041">★★★★★</span></div><span class="tag">✓ منتج من SHOG SHOES</span><p>الكواليتي خيالية والشوز مريح جداً باللبس، شكراً على سرعة التوصيل وخدمة المعاينة ❤️👏</p></div>
+<div class="r-card"><div class="r-head"><strong>Lina</strong><span style="color:#F5B041">★★★★★</span></div><span class="tag">✓ منتج من SHOG SHOES</span><p>أحلى بيج تعاملت معه، نفس الصورة بالضبط وأفخم على الواقع ✨</p></div>
+</section>
+<footer>
+<div class="logo" style="color:#fff">SHOG SHOES</div>
+<p>مختلف الأحذية الأوروبية من براندات عالمية • الدفع عند الاستلام والتوصيل لكل مناطق المملكة</p>
+<a id="ig-dm" href="#" target="_blank" class="ig-btn">راسلنا على إنستغرام</a><br>
+<a id="ig-prof" href="#" target="_blank" style="color:#F8D7E3;font-size:14px;text-decoration:none;display:inline-block;margin-top:12px">تابعنا @shog_shoes_</a>
+</footer>
+<div class="modal" id="modal">
+<div class="m-box">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px"><h3 style="color:var(--primary)">سلة المشتريات</h3><button onclick="closeCart()" style="border:none;background:none;font-size:20px">✕</button></div>
+<div id="items"></div>
+<label style="display:block;margin-top:15px;font-size:13px;font-weight:600">اختر المحافظة لحساب التوصيل:</label>
+<select id="city" onchange="upTotal()">
+<option value="2" data-name="إربد">إربد (التوصيل 2 دينار)</option>
+<option value="2" data-name="عمان">عمان (التوصيل 2 دينار)</option>
+<option value="3" data-name="باقي المحافظات">باقي المحافظات (التوصيل 3 دينار)</option>
+</select>
+<div style="margin-top:15px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;color:var(--primary)"><span>المجموع الكلي:</span><span id="total">0 JOD</span></div>
+<button class="pay-btn" onclick="sendIG()">نسخ الطلب وإرساله عبر إنستغرام 📩</button>
+</div>
+</div>
+<script>
+const H="https://postimg.cc";
+const IG="shog_shoes_";
+document.getElementById('ig-dm').href="https://ig.me"+IG;
+document.getElementById('ig-prof').href="https://instagram.com"+IG;
+const products=[{id:1,cat:"women",catLabel:"ستاتي",name:"New Balance 530 White Silver",price:20,freeDelivery:true,images:[H+"tZLnYZSk/IMG-0242.jpg",H+"MMhfvMPD/IMG-0245.jpg",H+"nj69CjRY/IMG-0246.jpg",H+"sQtGvQ6K/IMG-0249.jpg",H+"gXfLnXSV/IMG-0251.jpg",H+"hzHQfzy8/IMG-0252.jpg"],sizes:["36","37","38","39","40"]}];
+let sel={},cart=[],imgIdx={},curCat='all';
